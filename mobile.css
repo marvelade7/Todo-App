@@ -1,0 +1,88 @@
+
+@media (min-width: 481px) and (max-width: 768px) {
+    body section {
+        width: 80%;
+        padding: 0 30px 40px;
+        margin: 20px auto;
+    }
+
+    .display-task .action p {
+        margin: 0px !important;
+    }
+
+    .fs-4.my-2 {
+        font-size: 1.4em !important;
+    }
+
+    .btn.btn-success.w-100.fs-5.fw-semibold.py-2.my-3 {
+        font-size: 1em !important;
+    }
+
+    .display-task .task {
+        gap: 10px;
+    }
+
+    .display-task .time-div {
+        flex-direction: column !important;
+        /* font-size: 0.9em !important; */
+        gap: 0px !important;
+        margin-top: 25px !important;
+    }
+
+    body .display-task {
+        padding: 10px !important;
+    }
+
+    #userInput input,
+    .display-task .title {
+        font-size: 1.1em !important;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    body section {
+        width: 90%;
+        padding: 0 20px 20px;
+        margin: 20px auto;
+    }
+
+    .display-task .task {
+        flex-direction: column !important;
+        /* flex-wrap: wrap !important; */
+        /* justify-content: center !important; */
+        gap: 0px !important;
+        /* align-items: center !important; */
+    }
+
+    .display-task .action {
+        margin: 10px 0 0 35px !important;
+    }
+
+    .display-task .action p {
+        margin: 0px !important;
+    }
+
+    .fs-4.my-2 {
+        font-size: 1.4em !important;
+    }
+
+    .btn.btn-success.w-100.fs-5.fw-semibold.py-2.my-3 {
+        font-size: 1em !important;
+    }
+
+    .display-task .time-div {
+        flex-direction: column !important;
+        font-size: 0.9em !important;
+        gap: 0px !important;
+        margin-top: 25px !important;
+    }
+
+    body .display-task {
+        padding: 10px !important;
+    }
+
+    #userInput input,
+    .display-task .title {
+        font-size: 1.1em !important;
+    }
+}
