@@ -12,9 +12,12 @@ totalTasks.innerHTML = `<b>Total Tasks: ${tasks.length}</b>`;
 date.innerHTML = new Date().toDateString();
 
 function showSearchBar() {
-    document.getElementById("searchBar").style.display = "flex";
-        userInput.style.display = "none";    
-        createBtn.style.display = "block";
+    const searchInput = document.querySelector('#searchBar input');
+    document.getElementById('searchBar').style.display = 'flex';
+    searchInput.focus();
+    userInput.style.display = "none";
+    createBtn.style.display = "block";
+    searchInput.focus();
 }
 
 function closeSearchBar() {
@@ -67,7 +70,7 @@ function displayTasks() {
     // tasks.map((task, index) => console.log(task))
     for (let i = tasks.length - 1; i >= 0; i--) {
         document.getElementById("display").innerHTML += `
-            <div class="display-task border border-black py-3 px-4 my-3 rounded-4 shadow-sm">
+            <div onclick='seeMore(${i})' id='task-${i}' class="display-task border border-black py-3 px-4 my-3 rounded-4 ">
                 <div class="task d-flex align-items-start justify-content-between">
                     <div class='d-flex align-items-start gap-2'>
                         <i style='cursor: pointer;' onclick='checkTask()' id='unchecked' class="fs-5 text-success bi bi-check-circle"></i>
@@ -75,6 +78,7 @@ function displayTasks() {
                         <div class='w-100'>
                             <p class="title fs-5 fw-semibold m-0">${tasks[i].title}</p>
                             <p class="note fs-6 my-2">${tasks[i].note} </p>
+                            <span class="more-indicator">▼</span>
                             
                             <div class='time-div d-flex gap-3 mt-5 justify-content-between'>
                                 
@@ -140,7 +144,7 @@ const searchTasks = (e) => {
         document.getElementById("display").innerHTML = "";
         for (let i = 0; i < searchResult.length; i++) {
             document.getElementById("display").innerHTML += `
-            <div class="display-task border border-black py-3 px-4 my-3 rounded-4 shadow-sm">
+            <div onclick='seeMore(${i})' id='task-${i}' class="display-task border border-black py-3 px-4 my-3 rounded-4 shadow-sm">
                 <div class="task d-flex align-items-start justify-content-between">
                     <div class='d-flex align-items-start gap-2'>
                         <i style='cursor: pointer;' onclick='checkTask()' id='unchecked' class="fs-5 text-success bi bi-check-circle"></i>
@@ -166,3 +170,16 @@ const searchTasks = (e) => {
         }
     }
 };
+
+function seeMore(val) {
+    const displayMore = document.getElementById(`task-${val}`);
+    const isOpen = displayMore.classList.contains("expand");
+
+    document.querySelectorAll(".display-task").forEach((card) => {
+        card.classList.remove("expand");
+    });
+
+    if (!isOpen) {
+        displayMore.classList.add("expand");
+    }
+}
