@@ -11,9 +11,11 @@ const totalTasks = document.getElementById("totalTasks");
 totalTasks.innerHTML = `<b>Total Tasks: ${tasks.length}</b>`;
 date.innerHTML = new Date().toDateString();
 
+let taskToDelete = null;
+
 function showSearchBar() {
-    const searchInput = document.querySelector('#searchBar input');
-    document.getElementById('searchBar').style.display = 'flex';
+    const searchInput = document.querySelector("#searchBar input");
+    document.getElementById("searchBar").style.display = "flex";
     searchInput.focus();
     userInput.style.display = "none";
     createBtn.style.display = "block";
@@ -46,8 +48,12 @@ const saveTask = () => {
     };
 
     if (title === "" || note === "") {
-        alert("Pls fill in all required inputs!!!");
+            document.getElementById('errorMsg').style.display = 'block'
+        setTimeout(() => {
+            document.getElementById('errorMsg').style.display = 'none'
+        }, 2000);
     } else {
+        // document.getElementById('errorMsg').style.display = 'none'
         if (saveTaskBtn.innerText === "Save Task") {
             tasks.push(eachTask);
             localStorage.setItem("tasks", JSON.stringify(tasks));
@@ -82,14 +88,14 @@ function displayTasks() {
                             
                             <div class='time-div d-flex gap-3 mt-5 justify-content-between'>
                                 
-                            <p id='editDate' class='m-0'><i>Date Created: ${tasks[i].dateCreated}</i></p>
-                            <p id='editTime' class='m-0'><i>Time: ${tasks[i].timeCreated}</i></p>
+                            <p id='editDate' class='m-0'> <i class="bi bi-calendar"></i> <i>Date Created: ${tasks[i].dateCreated}</i></p>
+                            <p id='editTime' class='m-0'> <i class="bi bi-clock"></i> <i>Time: ${tasks[i].timeCreated}</i></p>
                             </div>
                         </div>
                     </div>
                     <div class='action d-flex align-items-center gap-3'>
                         <i style='cursor: pointer;' onclick='editTask(${i})' class="fs-5 bi bi-pencil-fill"></i>
-                        <i style='cursor: pointer;' onclick='deleteTask(${i})' class="fs-5 bi bi-trash3-fill"></i>
+                        <i style='cursor: pointer;' onclick='event.stopPropagation(); openDeleteModal(${i})' class="fs-5 bi bi-trash3-fill"></i>
                     </div>
                 </div>
             </div>
@@ -104,20 +110,12 @@ function displayTasks() {
 
 displayTasks();
 
-// const checkTask = () => {
-//     // document.getElementById('checked').style.display = 'block'
-//     document.getElementById('unchecked').style.backgroundColor = 'red'
-
-//     console.log(val);
-// }
-
-const deleteTask = (val) => {
-    // console.log(val);
-    tasks.splice(val, 1);
-    localStorage.setItem("tasks", JSON.stringify(tasks));
-    displayTasks();
-    totalTasks.innerHTML = `<b>Total Tasks: ${tasks.length}</b>`;
-};
+// const deleteTask = (val) => {
+//     tasks.splice(val, 1);
+//     localStorage.setItem("tasks", JSON.stringify(tasks));
+//     displayTasks();
+//     totalTasks.innerHTML = `<b>Total Tasks: ${tasks.length}</b>`;
+// };
 
 const editTask = (val) => {
     // console.log(val);
@@ -152,17 +150,18 @@ const searchTasks = (e) => {
                         <div class='w-100'>
                             <p class="title fs-5 fw-semibold m-0">${searchResult[i].title}</p>
                             <p class="note fs-6 my-2">${searchResult[i].note} </p>
+                            <span class="more-indicator">▼</span>
                             
                             <div class='time-div d-flex gap-3 mt-5 justify-content-between'>
                                 
-                            <p id='editDate' class='m-0'><i>Date Created: ${searchResult[i].dateCreated}</i></p>
-                            <p id='editTime' class='m-0'><i>Time: ${searchResult[i].timeCreated}</i></p>
+                            <p id='editDate' class='m-0'> <i class="bi bi-calendar"></i> <i>Date Created: ${searchResult[i].dateCreated}</i></p>
+                            <p id='editTime' class='m-0'> <i class="bi bi-clock"></i> <i>Time: ${searchResult[i].timeCreated}</i></p>
                             </div>
                         </div>
                     </div>
                     <div class='action d-flex align-items-center gap-3'>
                         <i style='cursor: pointer;' onclick='editTask(${i})' class="fs-5 bi bi-pencil-fill"></i>
-                        <i style='cursor: pointer;' onclick='deleteTask(${i})' class="fs-5 bi bi-trash3-fill"></i>
+                        <i style='cursor: pointer;' onclick='event.stopPropagation(); openDeleteModal(${i})' class="fs-5 bi bi-trash3-fill"></i>
                     </div>
                 </div>
             </div>
@@ -182,4 +181,37 @@ function seeMore(val) {
     if (!isOpen) {
         displayMore.classList.add("expand");
     }
+}
+
+// const myModal = document.getElementById("myModal");
+// const myInput = document.getElementById("myInput");
+
+// myModal.addEventListener("shown.bs.modal", () => {
+//     myInput.focus();
+// });
+
+function openDeleteModal(index) {
+
+    taskToDelete = index;
+
+    const modal = new bootstrap.Modal(
+        document.getElementById('deleteModal')
+    );
+
+    modal.show();
+}
+
+function confirmDelete() {
+
+    tasks.splice(taskToDelete, 1);
+    localStorage.setItem('tasks', JSON.stringify(tasks))
+    totalTasks.innerHTML = `<b>Total Tasks: ${tasks.length}</b>`;
+
+    displayTasks(); 
+
+    const modal = bootstrap.Modal.getInstance(
+        document.getElementById('deleteModal')
+    );
+
+    modal.hide();
 }
